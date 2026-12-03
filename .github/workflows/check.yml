@@ -1,0 +1,78 @@
+name: check
+
+# Minutes: the 2,000 free Actions minutes a month are shared by all of the account's private repos,
+# and each job is billed rounded up to a whole minute. So everything runs as one job, the Python
+# tests have their own workflow (panel.yml) that runs only when they could be affected, and
+# Dependabot's branches are checked by their pull request's run only, not by a push run as well.
+# Markdown-only pushes still run here, because format:check covers Markdown.
+on:
+  push:
+    branches-ignore: ['dependabot/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: secret scan, workflow lint, typecheck, lint, test, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # A throwaway MongoDB so the storage and rate-limit contract tests run against the real driver
+    # and server, not only the in-memory fakes. No auth, CI-only. Atlas runs 8.0, but MongoDB 8.x
+    # refuses to start on the runner's Linux 6.19+ kernel (SERVER-121912), so CI uses 7.0, which
+    # supports every feature the app uses (pipeline updates, findOneAndUpdate upserts, TTL).
+    services:
+      mongo:
+        image: mongo:7.0.45@sha256:8bb4442761a63a8dda452744082cdac9644b429807eb977b42324a63cef59ca4
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the secret scan reads the full history
+          persist-credentials: false
+      # The two tools go to the runner's temp folder, outside the tree prettier and eslint read.
+      - name: Install gitleaks and actionlint (checksum-verified)
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo "$file" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${file}"
+          echo "${GITLEAKS_SHA256}  ${file}" | sha256sum -c -
+          tar -xzf "$file" gitleaks
+          file="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLo "$file" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${file}"
+          echo "${ACTIONLINT_SHA256}  ${file}" | sha256sum -c -
+          tar -xzf "$file" actionlint
+      - name: Secret scan (gitleaks, full history)
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose --exit-code 1 .'
+      - name: Workflow lint (actionlint)
+        run: '"$RUNNER_TEMP/actionlint" -color'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+        env:
+          MONGODB_TEST_URI: mongodb://localhost:27017
+          REQUIRE_MONGO_TESTS: '1'
+      - name: Dependency audit (any severity fails)
+        run: npm audit --audit-level=low
+      - name: Registry signatures
+        run: npm audit signatures

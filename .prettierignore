@@ -1,0 +1,7 @@
+dist
+coverage
+.vercel
+package-lock.json
+# Local, read-only reference copy of the health app (never committed)
+# Written by scripts/make_design_m_fixture.py, in the layout that script gives it
+src/lib/designM.fixture.json

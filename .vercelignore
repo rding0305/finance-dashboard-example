@@ -1,0 +1,12 @@
+# Files `vercel deploy` from this folder must never upload. Vercel builds from source.
+.env
+.env.*
+!.env.example
+backups/
+# Report data and reports written in the chat (Review tab)
+private/
+*.backup.json
+node_modules/
+dist/
+coverage/
+*.log

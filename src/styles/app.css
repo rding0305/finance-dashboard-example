@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background-color: var(--mist);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Money lines up: every number in the app uses tabular figures (the font has `tnum`). */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One visible focus style everywhere, in Cobalt. */
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* A tapped chart shouldn't show a focus ring; a keyboard-focused one still does. */
+  [role='slider']:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* The edit sheet slides up when opened (the global reduced-motion rule turns this off). */
+  .sheet-in {
+    animation: sheet-in 180ms ease-out;
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+
+  /* Budget bars fill once when the Month tab loads. */
+  .bar-fill {
+    transform-origin: left;
+    animation: bar-fill 500ms ease-out;
+  }
+  @keyframes bar-fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Printing (the monthly summary): US Letter, light colors whatever the theme, no app chrome, and
+ * the sheet at full size rather than scaled to the screen.
+ */
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    --mist: #ffffff !important;
+    --surface: #ffffff !important;
+    --ink: #000000 !important;
+    --ink-2: #3d4a51 !important;
+    --cobalt: #2a5bb0 !important;
+    --pine: #2d6a52 !important;
+    --mulberry: #a1365b !important;
+    --hairline: #c9d1ce !important;
+    color-scheme: light !important;
+  }
+  nav,
+  .no-print,
+  main:has(.letter-sheet) h1 {
+    display: none !important;
+  }
+  main,
+  main > div {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .letter-frame {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .letter-sheet {
+    transform: none !important;
+    width: auto !important;
+    padding: 0 !important;
+  }
+  section,
+  tr {
+    break-inside: avoid;
+  }
+}

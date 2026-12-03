@@ -1,0 +1,7 @@
+# Reviewed false positives (gitleaks fingerprints: commit:file:rule:line).
+# A made-up oauth_state_id in a test URL, read as a generic API key. Not a secret: the test now
+# uses "example"; this entry covers the original commit, which the full-history scan still reads.
+8854474ca456b2363bcfbe087f6711e58d38300c:src/features/banks/OAuthReturnPage.test.tsx:generic-api-key:22
+# A made-up Tiingo token in a test, read as a generic API key. Not a secret: the test now builds
+# one at run time; this entry covers the original commit.
+614a686216eca5961065cb64436b4418e6531911:api/_lib/quotes.test.ts:generic-api-key:4

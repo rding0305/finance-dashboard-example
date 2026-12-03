@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+*.log
+
+# Secrets and local data: never commit
+.env
+.env.*
+!.env.example
+backups/
+# Report data and reports written in the chat (Review tab)
+private/
+# Local research data for scripts/build_historical_panel.py (cache, watchlist export, panel)
+data/
+__pycache__/
+*.backup.json
+
+# Design skills installed by Claude Code sessions (local tooling, not the app)
+.agents/
+skills-lock.json

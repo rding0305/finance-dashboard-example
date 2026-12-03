@@ -1,0 +1,4 @@
+# For scripts/build_historical_panel.py (a standalone tool; the app doesn't use Python).
+pandas>=2.2
+numpy>=1.26
+requests>=2.31

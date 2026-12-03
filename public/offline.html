@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Offline · Household finance</title>
+    <!-- Shown by public/sw.js when the app is opened without a connection. Colours match
+         src/styles/tokens.css. No script beyond the theme: the CSP forbids inline scripts. -->
+    <script src="/theme.js"></script>
+    <style>
+      :root {
+        --mist: #edf1ef;
+        --surface: #fbfcfb;
+        --ink: #1b2830;
+        --ink-2: #5a6b73;
+        --cobalt: #2a5bb0;
+        --on-cobalt: #fbfcfb;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --mist: #12202a;
+          --surface: #1a2b36;
+          --ink: #e6ecea;
+          --ink-2: #9db0b5;
+          --cobalt: #8fb2f0;
+          --on-cobalt: #12202a;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] {
+        --mist: #12202a;
+        --surface: #1a2b36;
+        --ink: #e6ecea;
+        --ink-2: #9db0b5;
+        --cobalt: #8fb2f0;
+        --on-cobalt: #12202a;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--mist);
+        color: var(--ink);
+        font:
+          1rem/1.5rem system-ui,
+          sans-serif;
+      }
+      main {
+        box-sizing: border-box;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: max(4rem, env(safe-area-inset-top)) 1rem 2rem;
+      }
+      section {
+        background: var(--surface);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.5625rem;
+        line-height: 2rem;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        color: var(--ink-2);
+      }
+      a {
+        display: inline-block;
+        padding: 0.625rem 1.25rem;
+        border-radius: 999px;
+        background: var(--cobalt);
+        color: var(--on-cobalt);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--cobalt);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>You're offline</h1>
+        <p>
+          Your balances and reports need a connection, and none of them are kept on this device.
+          Connect and try again.
+        </p>
+        <a href="/">Try again</a>
+      </section>
+    </main>
+  </body>
+</html>

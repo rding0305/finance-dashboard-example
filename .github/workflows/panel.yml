@@ -1,0 +1,32 @@
+name: panel
+
+# The offline panel script's tests, including the cases it must compute exactly as the app does
+# (src/lib/appAgreement.fixture.json and src/lib/designM.fixture.json): the panel and the app can't
+# drift apart. Runs only when the scripts or those shared fixtures change, to save Actions minutes.
+on:
+  push:
+    branches-ignore: ['dependabot/**']
+    paths: ['scripts/**', 'src/lib/*.fixture.json', '.github/workflows/panel.yml']
+  pull_request:
+    paths: ['scripts/**', 'src/lib/*.fixture.json', '.github/workflows/panel.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: panel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  panel:
+    name: panel script tests (Python)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r scripts/requirements.txt
+          .venv/bin/python -m unittest scripts/test_build_historical_panel.py scripts/test_evaluate_panel.py scripts/test_build_universe.py scripts/test_round_trips.py scripts/test_fetch_universe.py scripts/test_design_signals.py scripts/test_design_test.py

@@ -1,0 +1,105 @@
+/*
+ * Design tokens: the approved palette and type scale, light and dark.
+ * Components use only these names (via Tailwind: bg-mist, text-ink, ...), never raw hex.
+ * tokens.test.ts checks every text-on-background pair here against WCAG AA.
+ *
+ * Theme: follows the system unless <html data-theme="light|dark"> is set by the appearance
+ * setting (applied before first paint by /theme.js).
+ */
+:root {
+  --mist: #edf1ef;
+  --surface: #fbfcfb;
+  --ink: #1b2830;
+  --ink-2: #5a6b73;
+  --cobalt: #2a5bb0;
+  --pine: #2d6a52;
+  --mulberry: #a1365b;
+  /* Text on a Cobalt button. */
+  --on-cobalt: #fbfcfb;
+  /* Separators inside a grouped list: decorative, so below text contrast on purpose. */
+  --hairline: #d6dedb;
+  /* Chart series, in fixed order (categorical; validated for colour-blind separation). No green
+     or red: on Shares, colour never means good or bad. Below 3:1 on light surfaces for some, so
+     every chart using them also has labels and a table. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #6250d6;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --mist: #12202a;
+    --surface: #1a2b36;
+    --ink: #e6ecea;
+    --ink-2: #9db0b5;
+    --cobalt: #8fb2f0;
+    --pine: #7cc4a4;
+    --mulberry: #f08db0;
+    --on-cobalt: #12202a;
+    --hairline: #2b3f4c;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #9085e9;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --mist: #12202a;
+  --surface: #1a2b36;
+  --ink: #e6ecea;
+  --ink-2: #9db0b5;
+  --cobalt: #8fb2f0;
+  --pine: #7cc4a4;
+  --mulberry: #f08db0;
+  --on-cobalt: #12202a;
+  --hairline: #2b3f4c;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #9085e9;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-mist: var(--mist);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-cobalt: var(--cobalt);
+  --color-pine: var(--pine);
+  --color-mulberry: var(--mulberry);
+  --color-on-cobalt: var(--on-cobalt);
+  --color-hairline: var(--hairline);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  /* The 1.25 scale: 13 / 16 / 20 / 25 / 31 / 39 px. */
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.75rem;
+  --text-title: 1.5625rem;
+  --text-title--line-height: 2rem;
+  --text-display: 1.9375rem;
+  --text-display--line-height: 2.375rem;
+  --text-hero: 2.4375rem;
+  --text-hero--line-height: 2.875rem;
+}

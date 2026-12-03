@@ -1,0 +1,1775 @@
+{
+  "about": "Cases the app (src/lib/fundamentals.ts, factorScore.ts) and the offline panel (scripts/build_historical_panel.py) must both reproduce exactly. Figures are in hundredths of a percent; expected values come from the app's code.",
+  "asOf": "2026-11-27",
+  "fundamentals": [
+    {
+      "name": "every figure filed",
+      "close": 50,
+      "split": 1,
+      "sic": 3674,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1200,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 840,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 840,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 4000,
+        "fcfYield": 833,
+        "grossProfitability": 3000,
+        "assetGrowth": 2500
+      }
+    },
+    {
+      "name": "no gross-profit line: revenue less cost",
+      "close": 50,
+      "split": 1,
+      "sic": 1311,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "RevenueFromContractWithCustomerExcludingAssessedTax": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 3000,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 2070,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 2160,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CostOfGoodsAndServicesSold": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1800,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 1260,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 1278,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 4000,
+        "fcfYield": 833,
+        "grossProfitability": 3180,
+        "assetGrowth": 2500
+      }
+    },
+    {
+      "name": "a stale gross-profit line passed over for newer revenue and cost",
+      "close": 50,
+      "split": 1,
+      "sic": 3728,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2023-01-01",
+            "end": "2023-12-31",
+            "val": 9999,
+            "filed": "2024-02-15",
+            "form": "10-K"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Revenues": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 3000,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 2100,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 2100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CostOfRevenue": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 2000,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 1400,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 1400,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 4000,
+        "fcfYield": 833,
+        "grossProfitability": 2500,
+        "assetGrowth": 2500
+      }
+    },
+    {
+      "name": "a bank: no FCF yield or gross profitability",
+      "close": 50,
+      "split": 1,
+      "sic": 6021,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1200,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 840,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 840,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 4000,
+        "fcfYield": null,
+        "grossProfitability": null,
+        "assetGrowth": 2500
+      }
+    },
+    {
+      "name": "several share classes: the diluted weighted average, after a 2-for-1 split",
+      "close": 25,
+      "split": 2,
+      "sic": 7372,
+      "filings": {
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1200,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 840,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 840,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "WeightedAverageNumberOfDilutedSharesOutstanding": [
+          {
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 4000,
+        "fcfYield": 833,
+        "grossProfitability": 3000,
+        "assetGrowth": 2500
+      }
+    },
+    {
+      "name": "a spin-off: assets down 40%",
+      "close": 50,
+      "split": 1,
+      "sic": 3728,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1200,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 840,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 840,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 6000,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 3600,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 4000,
+        "fcfYield": 833,
+        "grossProfitability": 3333,
+        "assetGrowth": -4000
+      }
+    },
+    {
+      "name": "losses and debt in parts",
+      "close": 40,
+      "split": 1,
+      "sic": 2834,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": -300,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": -180,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": -240,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1200,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 840,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 840,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebtNoncurrent": [
+          {
+            "end": "2026-09-30",
+            "val": 900,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebtCurrent": [
+          {
+            "end": "2026-09-30",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CommercialPaper": [
+          {
+            "end": "2026-09-30",
+            "val": 250,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": -900,
+        "bookToMarket": 5000,
+        "fcfYield": 1053,
+        "grossProfitability": 3000,
+        "assetGrowth": 2500
+      }
+    },
+    {
+      "name": "SEC data that stops at an old balance sheet",
+      "close": 50,
+      "split": 1,
+      "sic": 4931,
+      "filings": {
+        "Assets": [
+          {
+            "end": "2026-03-31",
+            "val": 4000,
+            "filed": "2026-05-05",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-03-31",
+            "val": 2000,
+            "filed": "2026-05-05",
+            "form": "10-Q"
+          }
+        ],
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-03-31",
+            "val": 100,
+            "filed": "2026-05-05",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": null,
+        "bookToMarket": null,
+        "fcfYield": null,
+        "grossProfitability": null,
+        "assetGrowth": null
+      }
+    },
+    {
+      "name": "a 10-Q/A restatement and an 8-K figure",
+      "close": 50,
+      "split": 1,
+      "sic": 3674,
+      "filings": {
+        "dei:EntityCommonStockSharesOutstanding": [
+          {
+            "end": "2026-10-20",
+            "val": 100,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "NetIncomeLoss": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 250,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 175,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 175,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "StockholdersEquity": [
+          {
+            "end": "2026-09-30",
+            "val": 2000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 2500,
+            "filed": "2026-11-15",
+            "form": "10-Q/A"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 9999,
+            "filed": "2026-11-01",
+            "form": "8-K"
+          }
+        ],
+        "NetCashProvidedByUsedInOperatingActivities": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 600,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 420,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 420,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "PaymentsToAcquirePropertyPlantAndEquipment": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 100,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 70,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 70,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "GrossProfit": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "val": 1200,
+            "filed": "2026-02-15",
+            "form": "10-K"
+          },
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 840,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 840,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "Assets": [
+          {
+            "end": "2025-09-30",
+            "val": 3200,
+            "filed": "2025-10-30",
+            "form": "10-Q"
+          },
+          {
+            "end": "2026-09-30",
+            "val": 4000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "LongTermDebt": [
+          {
+            "end": "2026-09-30",
+            "val": 1500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "ShortTermBorrowings": [
+          {
+            "end": "2026-09-30",
+            "val": 500,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ],
+        "CashAndCashEquivalentsAtCarryingValue": [
+          {
+            "end": "2026-09-30",
+            "val": 1000,
+            "filed": "2026-10-30",
+            "form": "10-Q"
+          }
+        ]
+      },
+      "expected": {
+        "earningsYield": 500,
+        "bookToMarket": 5000,
+        "fcfYield": 833,
+        "grossProfitability": 3000,
+        "assetGrowth": 2500
+      }
+    }
+  ],
+  "stocks": [
+    {
+      "ticker": "AAAA",
+      "sic": 3674,
+      "figures": {
+        "prior11m": 4200,
+        "vol1y": 4100,
+        "maxDrawdown1y": -2300,
+        "earningsYield": 280,
+        "bookToMarket": 900,
+        "fcfYield": 210,
+        "grossProfitability": 4100,
+        "assetGrowth": 2200
+      }
+    },
+    {
+      "ticker": "BBBB",
+      "sic": 3674,
+      "figures": {
+        "prior11m": 1800,
+        "vol1y": 3300,
+        "maxDrawdown1y": -1900,
+        "earningsYield": 420,
+        "bookToMarket": 1500,
+        "fcfYield": 380,
+        "grossProfitability": 3300,
+        "assetGrowth": 900
+      }
+    },
+    {
+      "ticker": "CCCC",
+      "sic": 7372,
+      "figures": {
+        "prior11m": 900,
+        "vol1y": 2400,
+        "maxDrawdown1y": -1200,
+        "earningsYield": 350,
+        "bookToMarket": 1200,
+        "fcfYield": 450,
+        "grossProfitability": 5200,
+        "assetGrowth": 600
+      }
+    },
+    {
+      "ticker": "DDDD",
+      "sic": 7372,
+      "figures": {
+        "prior11m": -600,
+        "vol1y": 2900,
+        "maxDrawdown1y": -2800,
+        "earningsYield": 610,
+        "bookToMarket": 2600,
+        "fcfYield": 720,
+        "grossProfitability": 2900,
+        "assetGrowth": 300
+      }
+    },
+    {
+      "ticker": "EEEE",
+      "sic": 3571,
+      "figures": {
+        "prior11m": 2500,
+        "vol1y": 2600,
+        "maxDrawdown1y": -1500,
+        "earningsYield": 330,
+        "bookToMarket": 400,
+        "fcfYield": 360,
+        "grossProfitability": 3800,
+        "assetGrowth": 400
+      }
+    },
+    {
+      "ticker": "FFFF",
+      "sic": 3674,
+      "figures": {
+        "prior11m": 300,
+        "vol1y": 5200,
+        "maxDrawdown1y": -4100,
+        "earningsYield": 120,
+        "bookToMarket": 700,
+        "fcfYield": -150,
+        "grossProfitability": 2100,
+        "assetGrowth": 4600
+      }
+    },
+    {
+      "ticker": "GGGG",
+      "sic": 6021,
+      "figures": {
+        "prior11m": 1500,
+        "vol1y": 2200,
+        "maxDrawdown1y": -1400,
+        "earningsYield": 910,
+        "bookToMarket": 9800,
+        "fcfYield": null,
+        "grossProfitability": null,
+        "assetGrowth": 500
+      }
+    },
+    {
+      "ticker": "HHHH",
+      "sic": 6021,
+      "figures": {
+        "prior11m": 700,
+        "vol1y": 2500,
+        "maxDrawdown1y": -1800,
+        "earningsYield": 760,
+        "bookToMarket": 11200,
+        "fcfYield": null,
+        "grossProfitability": null,
+        "assetGrowth": 300
+      }
+    },
+    {
+      "ticker": "IIII",
+      "sic": 4931,
+      "figures": {
+        "prior11m": 1100,
+        "vol1y": 1600,
+        "maxDrawdown1y": -900,
+        "earningsYield": null,
+        "bookToMarket": null,
+        "fcfYield": null,
+        "grossProfitability": null,
+        "assetGrowth": null
+      }
+    },
+    {
+      "ticker": "JJJJ",
+      "sic": 3728,
+      "figures": {
+        "prior11m": 1300,
+        "vol1y": 2100,
+        "maxDrawdown1y": -1300,
+        "earningsYield": 480,
+        "bookToMarket": 1900,
+        "fcfYield": 520,
+        "grossProfitability": 2400,
+        "assetGrowth": -3400
+      }
+    },
+    {
+      "ticker": "KKKK",
+      "sic": null,
+      "figures": {
+        "prior11m": 1800,
+        "vol1y": 3300,
+        "maxDrawdown1y": -1000,
+        "earningsYield": 420,
+        "bookToMarket": 1500,
+        "fcfYield": 380,
+        "grossProfitability": 3300,
+        "assetGrowth": 900
+      }
+    },
+    {
+      "ticker": "LLLL",
+      "sic": 2834,
+      "figures": {
+        "prior11m": null,
+        "vol1y": null,
+        "maxDrawdown1y": null,
+        "earningsYield": 500,
+        "bookToMarket": 1000,
+        "fcfYield": 400,
+        "grossProfitability": 4000,
+        "assetGrowth": 100
+      }
+    }
+  ],
+  "scores": [
+    {
+      "name": "defaults, ranked against the list",
+      "settings": {
+        "weights": {
+          "value": 30,
+          "quality": 25,
+          "momentum": 25,
+          "lowVol": 20
+        },
+        "rankWithin": "list"
+      },
+      "expected": {
+        "AAAA": {
+          "score": 44.576388888888886,
+          "rank": 8
+        },
+        "BBBB": {
+          "score": 47.56597222222223,
+          "rank": 7
+        },
+        "CCCC": {
+          "score": 55.05555555555556,
+          "rank": 3
+        },
+        "DDDD": {
+          "score": 44.54166666666667,
+          "rank": 9
+        },
+        "EEEE": {
+          "score": 53.14583333333334,
+          "rank": 6
+        },
+        "FFFF": {
+          "score": 3.5,
+          "rank": 10
+        },
+        "GGGG": {
+          "score": 71.38888888888889,
+          "rank": 1
+        },
+        "HHHH": {
+          "score": 64.33333333333334,
+          "rank": 2
+        },
+        "IIII": {
+          "score": null,
+          "rank": null
+        },
+        "JJJJ": {
+          "score": 53.375,
+          "rank": 5
+        },
+        "KKKK": {
+          "score": 53.56597222222223,
+          "rank": 4
+        },
+        "LLLL": {
+          "score": null,
+          "rank": null
+        }
+      }
+    },
+    {
+      "name": "ranked within sectors",
+      "settings": {
+        "weights": {
+          "value": 30,
+          "quality": 25,
+          "momentum": 25,
+          "lowVol": 20
+        },
+        "rankWithin": "sector"
+      },
+      "expected": {
+        "AAAA": {
+          "score": 51.5,
+          "rank": 9
+        },
+        "BBBB": {
+          "score": 57,
+          "rank": 5
+        },
+        "CCCC": {
+          "score": 70,
+          "rank": 2
+        },
+        "DDDD": {
+          "score": 53,
+          "rank": 8
+        },
+        "EEEE": {
+          "score": 61.5,
+          "rank": 4
+        },
+        "FFFF": {
+          "score": 7,
+          "rank": 10
+        },
+        "GGGG": {
+          "score": 71.38888888888889,
+          "rank": 1
+        },
+        "HHHH": {
+          "score": 64.33333333333334,
+          "rank": 3
+        },
+        "IIII": {
+          "score": null,
+          "rank": null
+        },
+        "JJJJ": {
+          "score": 53.375,
+          "rank": 7
+        },
+        "KKKK": {
+          "score": 53.56597222222223,
+          "rank": 6
+        },
+        "LLLL": {
+          "score": null,
+          "rank": null
+        }
+      }
+    },
+    {
+      "name": "own weights, Value off",
+      "settings": {
+        "weights": {
+          "value": 0,
+          "quality": 10,
+          "momentum": 55.5,
+          "lowVol": 7
+        },
+        "rankWithin": "list"
+      },
+      "expected": {
+        "AAAA": {
+          "score": 84.80076628352491,
+          "rank": 1
+        },
+        "BBBB": {
+          "score": 65.00191570881226,
+          "rank": 4
+        },
+        "CCCC": {
+          "score": 40.16858237547893,
+          "rank": 7
+        },
+        "DDDD": {
+          "score": 9.88505747126437,
+          "rank": 9
+        },
+        "EEEE": {
+          "score": 82.63218390804599,
+          "rank": 2
+        },
+        "FFFF": {
+          "score": 7.655172413793103,
+          "rank": 10
+        },
+        "GGGG": {
+          "score": 60.35249042145594,
+          "rank": 5
+        },
+        "HHHH": {
+          "score": 31.632183908045977,
+          "rank": 8
+        },
+        "IIII": {
+          "score": null,
+          "rank": null
+        },
+        "JJJJ": {
+          "score": 47.724137931034484,
+          "rank": 6
+        },
+        "KKKK": {
+          "score": 67.89846743295018,
+          "rank": 3
+        },
+        "LLLL": {
+          "score": null,
+          "rank": null
+        }
+      }
+    }
+  ]
+}
